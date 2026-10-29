@@ -34,7 +34,7 @@ class SimpleSoundboardClient : ClientModInitializer {
         OPEN_GUI_KEY = KeyMappingHelper.registerKeyMapping(
             KeyMapping(
                 "key.$MOD_ID.open",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_J,
                 KEY_CATEGORY
             )
@@ -68,7 +68,7 @@ class SimpleSoundboardClient : ClientModInitializer {
             val keyCode = data.keybind
             if (keyCode <= 0 || keyCode == InputConstants.KEY_ESCAPE) continue
 
-            val isPressed = InputConstants.isKeyDown(client.window, keyCode)
+            val isPressed = InputConstants.isKeyDown(keyCode)
             val wasPressed = pressedKeys.contains(keyCode)
 
             if (isPressed && !wasPressed) {

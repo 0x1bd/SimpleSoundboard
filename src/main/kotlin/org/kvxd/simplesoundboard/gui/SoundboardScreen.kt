@@ -18,7 +18,9 @@ import net.minecraft.util.Util
 import org.kvxd.simplesoundboard.SimpleSoundboardClient
 import org.kvxd.simplesoundboard.SoundboardAudioSystem
 import org.kvxd.simplesoundboard.config.SoundboardConfig
+import org.lwjgl.system.Platform
 import java.awt.Color
+import java.awt.Desktop
 import java.io.File
 
 class SoundboardScreen(
@@ -128,7 +130,10 @@ class SoundboardScreen(
 
         addRenderableWidget(
             Button.builder(Component.literal("Folder")) {
-                Util.getPlatform().openFile(SimpleSoundboardClient.soundDir)
+                if (Desktop.isDesktopSupported()) {
+                    Desktop.getDesktop()
+                        .open(SimpleSoundboardClient.soundDir)
+                }
             }.size(actionButtonWidth, actionButtonHeight)
                 .pos(currentX, actionsY).build()
         )
