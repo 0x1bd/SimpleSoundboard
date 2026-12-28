@@ -24,8 +24,8 @@ class VolumeSlider(
         applyValue()
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractWidgetRenderState(graphics)
 
         if (this.active) return
 

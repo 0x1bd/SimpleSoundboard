@@ -95,8 +95,8 @@ class YtDlpScreen(private val parent: Screen?) : Screen(Component.literal("YouTu
         }
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
 
         graphics.centeredText(font, title.visualOrderText, width / 2, 8, 0xFFFFFF)
 

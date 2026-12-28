@@ -213,15 +213,15 @@ class SoundboardScreen(
     private fun updateBindButtonText(keyCode: Int) {
         val keyName =
             if (keyCode > 0)
-                InputConstants.getKey(KeyEvent(keyCode, 0, 0)).displayName
+                InputConstants.getKey(KeyEvent(keyCode, 0, 0, false)).displayName
             else
                 Component.literal("None")
 
         detailBindBtn.message = Component.literal("Keybind: ").append(keyName)
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
 
         val lineY = height - bottomPaneHeight
         graphics.fill(10, lineY, width - 10, lineY + 1, Color.GRAY.rgb)
@@ -304,13 +304,7 @@ class SoundboardScreen(
                 selectables.add(playBtn)
             }
 
-            override fun extractContent(
-                graphics: GuiGraphicsExtractor,
-                mouseX: Int,
-                mouseY: Int,
-                hovered: Boolean,
-                a: Float
-            ) {
+            override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
                 val isPlaying = SoundboardAudioSystem.isPlaying(file.name)
                 playBtn.message =
                     if (isPlaying) Component.literal("Stop").withStyle(ChatFormatting.RED) else Component.literal("Play")
@@ -330,11 +324,11 @@ class SoundboardScreen(
 
                 favBtn.x = x
                 favBtn.y = y + (height - 20) / 2
-                favBtn.extractRenderState(graphics, mouseX, mouseY, a)
+                favBtn.extractRenderState(graphics)
 
                 playBtn.x = x + width - playBtn.width
                 playBtn.y = y + (height - 20) / 2
-                playBtn.extractRenderState(graphics, mouseX, mouseY, a)
+                playBtn.extractRenderState(graphics)
             }
 
             override fun mouseClicked(click: MouseButtonEvent, doubled: Boolean): Boolean {
